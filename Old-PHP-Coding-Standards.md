@@ -3,6 +3,10 @@ This page affects PHP code written in:
 * design/
 * sections/
 
+This is primarily for maintenance of pre-existing Gazelle code and new features that cannot yet be placed
+in the new directory structure. This is largely copied from 
+[WhatCD's Coding Standards](https://github.com/WhatCD/Gazelle/blob/master/docs/CodingStandards.txt). 
+
 TABLE OF CONTENTS
 -----------------
 
