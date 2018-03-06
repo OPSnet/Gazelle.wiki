@@ -6,7 +6,7 @@ This page affects PHP code written in:
 TABLE OF CONTENTS
 -----------------
 
-1. FILE FORMATTING
+1. [FILE FORMATTING](#file-formatting)
 1. CODE STYLING
     1. Code styling for PHP and JavaScript
     1. Code styling for CSS
