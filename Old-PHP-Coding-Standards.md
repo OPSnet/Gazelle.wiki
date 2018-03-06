@@ -7,22 +7,22 @@ TABLE OF CONTENTS
 -----------------
 
 1. [FILE FORMATTING](#file-formatting)
-1. CODE STYLING
-    1. Code styling for PHP and JavaScript
-    1. Code styling for CSS
-    1. Code styling for SQL
-1. NAMING CONVENTIONS
-    1. Function names
-    1. Variable names
-    1. Class names
-    1. SQL names
-    1. Miscellaneous names
-1. COMMENTS
-    1. USER INTERFACE
-    1. EXAMPLES
-        1. PHP examples
-        1. CSS examples
-        1. SQL examples
+1. [CODE STYLING](#code-styling)
+    1. [Code styling for PHP and JavaScript](#code-styling-for-php-and-javascript)
+    1. [Code styling for CSS](#code-styling-for-css)
+    1. [Code styling for SQL](#code-styling-for-sql)
+1. [NAMING CONVENTIONS](#naming-conventions)
+    1. [Function names](#function-names)
+    1. [Variable names](#variable-names)
+    1. [Class names](#class-names)
+    1. [SQL names](#sql-names)
+    1. [Miscellaneous names](#miscellaneous-names)
+1. [COMMENTS](#comments)
+1. [USER INTERFACE](#user-interface)
+1. [EXAMPLES](#examples)
+    1. [PHP examples](#php-examples)
+    1. [CSS examples](#css-examples)
+    1. [SQL examples](#sql-examples)
 
 ## FILE FORMATTING
 
