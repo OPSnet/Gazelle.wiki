@@ -6,9 +6,6 @@ TABLE OF CONTENTS
 1. [NAMING CONVENTIONS](#naming-conventions)
 1. [USER INTERFACE](#user-interface)
 1. [EXAMPLES](#examples)
-    1. [PHP examples](#php-examples)
-    1. [CSS examples](#css-examples)
-    1. [SQL examples](#sql-examples)
 
 ## FILE FORMATTING
 
