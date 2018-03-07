@@ -120,7 +120,7 @@ for the most likely issues to encounter in web design:
 
 
 ## EXAMPLES
-]
+
 ```
 	if ($Foo >= 0) {
 		$SomeString = "this is a string $DiffString with more text";
