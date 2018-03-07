@@ -12,21 +12,14 @@ TABLE OF CONTENTS
 
 1. [FILE FORMATTING](#file-formatting)
 1. [CODE STYLING](#code-styling)
-    1. [Code styling for PHP and JavaScript](#code-styling-for-php-and-javascript)
-    1. [Code styling for CSS](#code-styling-for-css)
-    1. [Code styling for SQL](#code-styling-for-sql)
 1. [NAMING CONVENTIONS](#naming-conventions)
     1. [Function names](#function-names)
     1. [Variable names](#variable-names)
     1. [Class names](#class-names)
-    1. [SQL names](#sql-names)
     1. [Miscellaneous names](#miscellaneous-names)
 1. [COMMENTS](#comments)
 1. [USER INTERFACE](#user-interface)
 1. [EXAMPLES](#examples)
-    1. [PHP examples](#php-examples)
-    1. [CSS examples](#css-examples)
-    1. [SQL examples](#sql-examples)
 
 ## FILE FORMATTING
 
@@ -38,12 +31,10 @@ Files shall always use Unix-style line endings (LF). The program dos2unix
 will take care of this for you, if you have files that use Windows-style
 line endings (CR+LF) or old Mac-style line endings (CR).
 
-File names for PHP, CSS, and JavaScript files shall be all lowercase and
+File names for PHP files shall be all lowercase and
 use underscores instead of spaces.
 
 ## CODE STYLING
-
-### Code styling for PHP and JavaScript
 
 All statement blocks, including functions, shall have the opening brace
 at the end of the same line with a space before the brace. The astute
@@ -71,48 +62,8 @@ other words, use PHP's short tags.
 Switch cases in index files shall not contain substantial code. The use
 of include statements is acceptable.
 
-When declaring JavaScript variables, `var` shall always be used.
-
 When manually type casting, whitespace should not be used between the
 cast operator and the variable.
-
-### Code styling for CSS
-
-`property: value;` pairs shall be separated by a space, and the value
-shall be followed by a semi-colon.
-
-Multiple, related CSS selectors with the same declarations shall appear
-on multiple lines to improve readability.
-
-The opening brace shall be on the same line as the last related
-selector with a space between the selector and the brace.
-
-### Code styling for SQL
-
-Long SQL queries shall be separated on multiple lines.
-
-Short SQL queries may be on a single line.
-
-All SQL keywords shall be uppercase.
-
-Aliases shall be used to refer to any columns whenever multiple tables are
-joined in an SQL query. They shall be using the `tbl_name AS alias_name`
-syntax. No table aliases shall be used for single-table queries.
-
-The primary SQL keywords should be at the same indentation level unless
-part of a JOIN or other complex statement.
-
-Use indents as appropriate to aid readability.
-
-The SQL keywords `JOIN`, `RIGHT JOIN`, `LEFT JOIN` must be indented once from
-the `SELECT` statement.
-
-The SQL keyword `AND` must be indented once from the `WHERE` (and similar)
-statements.
-
-The "not equal to" operator `!=` must be used instead of the alternative
-operator `<>`.
-
 
 ## NAMING CONVENTIONS
 
@@ -122,19 +73,10 @@ Function, variable, and class names shall always be descriptive.
 
 PHP function names shall be written in `lowercase_with_underscores`.
 
-JavaScript function names shall be written in `camelCase` with a leading
-lowercase letter.
-
 ### Variable names
 
 PHP variable names shall be written in `CamelCase` with a leading
 uppercase letter.
-
-JavaScript global-scope variables shall be written in `camelCase` with a
-leading lowercase letter.
-
-JavaScript local-scope variables shall be written in
-`lowercase_with_underscores`.
 
 ### Class names
 
@@ -143,19 +85,6 @@ letter.
 
 PHP class constants shall be written in `CamelCase` with a leading
 uppercase letter.
-
-### SQL names
-
-All SQL keywords shall be written in all UPPERCASE.
-
-All SQL table names shall be written in `lowercase_with_underscores`.
-
-All SQL column names shall be written in `CamelCase` with a leading
-uppercase letter.
-
-All automatically-incremented ID columns shall be named `ID`, while the
-other columns for Identification numbers shall have names like `RequestID`, `TorrentID`,
-etc.
 
 ### Miscellaneous names
 
@@ -191,8 +120,7 @@ for the most likely issues to encounter in web design:
 
 
 ## EXAMPLES
-
-### PHP examples
+]
 ```
 	if ($Foo >= 0) {
 		$SomeString = "this is a string $DiffString with more text";
@@ -219,54 +147,4 @@ for the most likely issues to encounter in web design:
 	 */
 
 	// This is a good, single-line comment.
-```
-
-### CSS examples
-```
-	<a href="foobar.php" style="font-weight: bold;">link text</a>
-
-	.spellcheck {
-		margin: 10px 0;
-		font-size: 1.25em;
-		font-weight: bold;
-	}
-
-	.linkbox .brackets:before,
-	.linkbox .brackets:after,
-	.top10_quantity_links .brackets:before,
-	.top10_quantity_links .brackets:after {
-		color: #757575;
-	}
-```
-
-### SQL examples
-
-```
-	SELECT
-		r.ID, e.EditionID, r.Title, r.Year, r.CatalogueNumber,
-		l.Name AS Label, r.LabelID, r.Image, r.MusicBrainzID
-	FROM releases AS r
-		JOIN editions AS e ON e.ReleaseID = r.ID
-		LEFT JOIN labels AS l ON l.ID = r.LabelID
-	WHERE r.ID IN ($ReleaseIDsSQL)
-	ORDER BY e.EditionID, r.Year ASC
-```
-```
-	SELECT SQL_CALC_FOUND_ROWS c.ID, c.Subject, cu.Unread, cu.Sticky,
-		cu.ForwardedTo, cu2.UserID, cu.ReceivedDate AS Date
-	FROM pm_conversations AS c
-		LEFT JOIN pm_conversations_users AS cu ON cu.ConvID = c.ID
-			AND cu.UserID = '1'
-		LEFT JOIN pm_conversations_users AS cu2 ON cu2.ConvID = c.ID
-			AND cu2.UserID != '1'
-			AND cu2.ForwardedTo = 0
-		LEFT JOIN users_main AS um ON um.ID = cu2.UserID
-	WHERE um.Username LIKE 'test'
-		AND cu.InInbox = '1'
-	GROUP BY c.ID
-	ORDER BY cu.Sticky, Date DESC
-	LIMIT 25
-```
-```
-	SELECT RequestID AS ID, UserID FROM bookmarks_requests
 ```
