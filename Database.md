@@ -1,7 +1,17 @@
 *Note: This page is still being worked on*
 
 ## Introduction and Setup
-Gazelle stores everything, from the forum, wikipages, users and torrents, in a MySQL database. The engine mostly used is InnoDB, although some tables make use of MyISAM for performance reasons. For the initial setup the original WhatCD `gazelle.sql` file is used, you can find it in [/db/data/gazelle.sql](https://github.com/OPSnet/Gazelle/tree/master/db/data). Further changes are made using [migrations](https://en.wikipedia.org/wiki/Data_migration) using the [Phinx database migration tool](https://phinx.org/). The migrations can be found in [/db/migrations](https://github.com/OPSnet/Gazelle/tree/master/db/migrations).
+Gazelle stores everything, from the forum, wikipages, users and torrents, in a MySQL (MariaDB) database. The engine mostly used is InnoDB, although some tables make use of MyISAM for performance reasons. For the initial setup the original WhatCD `gazelle.sql` file is used, you can find it in [/db/data/gazelle.sql](https://github.com/OPSnet/Gazelle/tree/master/db/data). Further changes are made using [migrations](https://en.wikipedia.org/wiki/Data_migration) using the [Phinx database migration tool](https://phinx.org/). The migrations can be found in [/db/migrations](https://github.com/OPSnet/Gazelle/tree/master/db/migrations).
+
+## Seed database
+To seed the database with some testdata, you can use the [torrent seeder](https://github.com/OPSnet/Gazelle/tree/master/db/seeds/TorrentSeeder.php). This will grab 20 random releases from Discogs and insert them into the database. To run this seeder, follow the steps below:
+1. SSH into vagrant: `vagrant ssh`
+2. go to the webfolder: `cd /var/www`
+3. Run the Phinx seeder: `vendor/bin/phinx seed:run`
+4. ????
+5. Profit!
+
+It take a minute or two before the seeding completes. You should see them in your dev environment.
 
 ### Structure
 *Note: If you know that the `?` tables are for, please provide an explanation. Other tables are coming soon.*
