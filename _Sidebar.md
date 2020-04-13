@@ -5,4 +5,4 @@
     1. [[CSS Coding Standards]]
     1. [[SQL Coding Standards]]
 1. [[Database]]
-1. [[Gazelle API Documentation]]
+1. [[JSON API Documentation]]
