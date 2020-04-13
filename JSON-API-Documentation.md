@@ -10,8 +10,7 @@ After generating a token on your user profile, you can use it by sending a reque
 
 ##### Table of Contents
 
-* [Unofficial projects that utilize the API](#unofficial-projects-that-utilize-the-api)
-  - [Outline](#outline)
+* [Outline](#outline)
 * [Index](#index)
 * [User Profile](#user-profile)
 * [Messages](#messages)
@@ -35,21 +34,9 @@ After generating a token on your user profile, you can use it by sending a reque
 * [Notifications](#notifications)
 * [Similar Artists](#similar-artists)
 * [Announcements](#announcements)
+* [Unofficial projects that utilize the API](#unofficial-projects-that-utilize-the-api)
 
-
-## Unofficial projects that utilize the API
-- Python - https://github.com/cohena/pygazelle
-- Python - https://github.com/isaaczafuta/whatapi
-- Java - https://github.com/Gwindow/WhatAPI
-- Ruby - https://github.com/chasemgray/RubyGazelle
-- Javascript - https://github.com/deoxxa/whatcd
-- C# - https://github.com/frankston/WhatAPI
-- PHP - https://github.com/GLaDOSDan/whatcd-php
-- PHP - https://github.com/Jleagle/php-gazelle
-- Go - https://github.com/kdvh/whatapi
-- Scala - https://github.com/bkkcanuck/askwhat
-
-Questions about the API can be answered in `#what.cd-code` or `#gazelle`. 
+Questions about the API can be answered in `#develop`. 
 
 **Using the API bestows upon you a certain level of trust and responsibility. Abusing or using this API for malicious purposes is a bannable offense and will not be taken lightly.
 Refrain from making more than five (5) requests every ten (10) seconds.**
@@ -1460,3 +1447,15 @@ If no arguments are specified then the most recent requests are shown.
             "blogPosts": []
         }
     }
+
+## Unofficial projects that utilize the API
+- Python - https://github.com/cohena/pygazelle
+- Python - https://github.com/isaaczafuta/whatapi
+- Java - https://github.com/Gwindow/WhatAPI
+- Ruby - https://github.com/chasemgray/RubyGazelle
+- Javascript - https://github.com/deoxxa/whatcd
+- C# - https://github.com/frankston/WhatAPI
+- PHP - https://github.com/GLaDOSDan/whatcd-php
+- PHP - https://github.com/Jleagle/php-gazelle
+- Go - https://github.com/kdvh/whatapi
+- Scala - https://github.com/bkkcanuck/askwhat
