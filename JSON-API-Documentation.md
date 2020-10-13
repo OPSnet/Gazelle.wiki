@@ -495,7 +495,7 @@ If the request is invalid, or a problem occurs, the `status` will be `failure`. 
 ## Requests Search 
 
 **URL:**
-`ajax.php?action=requests&search=<term>&page=<page>&tag=<tags>`
+`ajax.php?action=requests&search=<term>&page=<page>&tags=<tags>`
 
 **Arguments:**
 
@@ -503,7 +503,7 @@ If the request is invalid, or a problem occurs, the `status` will be `failure`. 
 
 `page` - page to display (default: 1)
 
-`tag` - tags to search by (comma separated)
+`tags` - tags to search by (comma separated)
 
 `tags_type` - `0` for any, `1` for match all
 
