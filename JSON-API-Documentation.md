@@ -29,7 +29,11 @@ After generating a token on your user profile, you can use it by sending a reque
 * [Artist](#artist)
 * [Torrent](#torrent)
 * [Torrent Group](#torrent-group)
+* [Upload](#upload)
+* [Download](#download)
+* [Add Tag](#add-tag)
 * [Request](#request)
+* [Request Fill](#request-fill)
 * [Collages](#collages)
 * [Notifications](#notifications)
 * [Similar Artists](#similar-artists)
@@ -1220,6 +1224,116 @@ If no arguments are specified then the most recent requests are shown.
         }
     }
 
+## Upload
+
+**URL:**
+`ajax.php?action=upload`
+
+**Arguments:**
+
+__NOTE__: Use 0/1 for boolean fields
+
+file_input - (file) .torrent file contents
+type - (int) Category to use (0 - Music, 1 - Applications, etc., see classes/config.template.php for categories)
+artists[] - (str) name of artist
+importance[] - (int) index of artist type (Main, Guest, Composer, etc., see classes/config.template.php for artist types)
+title - (str) Album title
+year - (int) Album "Initial Year"
+record_label - (str) Album record label
+releasetype - (int) index of release type (Album, Soundtrack, EP, etc., see classes/config.template.php for release types)
+unknown - (bool) Unknown Release
+remaster - (bool) Is a remaster or not
+remaster_year - (int) Edition year
+remaster_title - (str) Edition title
+remaster_record_label - (str) Edition record label
+remaster_catalogue_number - (str) Edition catalog number
+scene - (bool) is this a scene release?
+media - (str) CD, WEB, DVD, etc.
+format - (str) MP3, FLAC, etc
+bitrate - (str) 192, Lossless, Other, etc
+other_bitrate - (str) bitrate if bitrate is Other
+vbr - (bool) other_bitrate is VBR
+logfiles[] - (files) ripping log files
+extra_file_# - (file) extra .torrent file contents, # is 1 to 5
+extra_format[] - (str) extra torrent format
+extra_bitrate[] - (str) extra torrent bitrate
+extra_release_desc[] - (str) extra torrent release description
+vanity_house - (bool) is this a Vanity House release?
+tags - (str) comma separated list of tags for album
+image - (str) link to album art
+album_desc - (str) Album description
+release_desc - (str) Release (torrent) description
+desc - (str) Description for non-music torrents
+groupid - (int) torrent groupID (ie album) this belongs to
+requestid - (int) requestID being filled
+
+**Response format:**
+
+    {
+        "status": "success",
+        "response": {
+            "groupId": 384,
+            "torrentId": 526,
+            "private": true,
+            "source": true,
+            "fillRequest": {
+                "requestId": 1,
+                "torrentId": 526,
+                "fillerId": 1,
+                "fillerName": "hermes",
+                "bounty": 1232452
+            }
+        }
+    }
+
+__NOTE__: If `private` or `source` is `false`, then you will need to [download](#download) the torrent file.
+
+__NOTE__: If the provided `requestid` is invalid, then `fillRequest` in the response will have a key `error` that will designate what went wrong.
+
+## Download
+
+**URL:**
+`ajax.php?action=download&id=<Torrent Id>`
+
+**Arguments:**
+
+`id` - torrent id
+
+`usetoken` - use FL token to download torrent (default: false)
+
+`ssl` - force https (optional, defaults to user setting)
+
+**Response format:**
+
+Either a raw BEncoded torrent file with `application/x-bittorrent` content-type or regular JSON error format if invalid parameters.
+
+## Add Tag
+
+Can be a __GET__ or __POST__ command
+
+**URL:**
+`ajax.php?action=add_tag&groupid=<Group Id>&tagname=<Tags>`
+
+`ajax.php?action=addtag&groupid=<Group Id>&tagname=<Tags>`
+
+**Arguments**
+
+`groupid` - group id
+`tagname` - comma separated list of tags to add to group
+
+**Response format:**
+
+    {
+        "status": "success",
+        "response": {
+            "added": [
+                "rock",
+                "jazz"
+            ],
+            "rejected": []
+        }
+    }
+
 ## Request
 
 **URL:**
@@ -1246,12 +1360,13 @@ If no arguments are specified then the most recent requests are shown.
         "minimumVote": 20971520,
         "voteCount": 765,
         "lastVote": "2012-08-08 20:37:24",
-        "topContributors": [{
-          "userId": 75670,
-          "userName": "brontosaurus",
-          "bounty": 1254160859136
-        },
-        // ...
+        "topContributors": [
+            {
+            "userId": 75670,
+            "userName": "brontosaurus",
+            "bounty": 1254160859136
+            },
+            // ...
         ],
         "totalBounty": 1489901312461,
         "categoryId": 1,
@@ -1305,6 +1420,38 @@ If no arguments are specified then the most recent requests are shown.
         "commentPage": 18,
         "commentPages": 18
       }
+    }
+
+## Request Fill
+
+**URL:**
+`ajax.php?action=request_fill&requestid=<Request Id>&torrentid=<Torrent Id>`
+
+`ajax.php?action=requestfill&requestid=<Request Id>&torrentid=<Torrent Id>`
+
+**Arguments:**
+
+`requestid` - Request Id
+
+`torrentid` - Torrent Id
+
+`link` - Permalink to torrent on site
+
+`user` - Username to use for request fill (mod+ only)
+
+__Note__: Either `torrentid` or `link` must be used
+
+**Response format:**
+
+    {
+        "status": "success",
+        "response": {
+            "requestId": 1,
+            "torrentId": 22,
+            "fillerId": 1,
+            "fillerName": "hermes",
+            "bounty": 1232452
+        }
     }
 
 ## Collages
