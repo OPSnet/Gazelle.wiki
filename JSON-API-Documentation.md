@@ -1230,6 +1230,8 @@ If no arguments are specified then the most recent requests are shown.
 
 ## Upload
 
+__NOTE__: Requires using the API token
+
 **URL:**
 `ajax.php?action=upload`
 
@@ -1329,6 +1331,8 @@ __NOTE__: If `private` or `source` is `false`, then you will need to [download](
 __NOTE__: If the provided `requestid` is invalid, then `fillRequest` in the response will have a key `error` that will designate what went wrong.
 
 ## Download
+
+__NOTE__: Requires using the API token
 
 **URL:**
 `ajax.php?action=download&id=<Torrent Id>`
