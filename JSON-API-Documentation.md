@@ -6,7 +6,9 @@ You must be logged in to use the API, which can be done in two ways:
 The default method of authentication is by sending a POST request to `/login.php` with your username and password which will respond with a cookie that is then used for subsequent requests to the API.
 
 2. API Token
-After generating a token on your user profile, you can use it by sending a request with the header `Authorization: token ${api_token}`.
+After generating a token on your user profile, you can use it by sending a request with the header `Authorization: token ${api_token}` or `Authorization: ${api_token}`.
+
+__NOTE__: For the API token, please be aware we heavily discourage people from using the latter form and that it only exists for the sake of interopability and may go away in the future.
 
 ##### Table of Contents
 
