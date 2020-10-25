@@ -53,10 +53,14 @@ All request URLs are in the form:
 All the JSON returned is in the form:
 
     {
-      "status" : "success",
-      "response" : {
-        // Response data.
-      }
+        "status" : "success",
+        "response" : {
+            // Response data.
+        },
+        "info": {
+            "source": "Gazelle Dev",
+            "version": 1
+        }
     }
 
 If the request is invalid, or a problem occurs, the `status` will be `failure`. In this case the value of `response` is `undefined`.
@@ -1231,41 +1235,75 @@ If no arguments are specified then the most recent requests are shown.
 
 **Arguments:**
 
-__NOTE__: Use 0/1 for boolean fields
+__NOTE__: Use `0` and `1` for boolean fields. Omitting the field is the same as setting it to `0`.
 
-file_input - (file) .torrent file contents
-type - (int) Category to use (0 - Music, 1 - Applications, etc., see classes/config.template.php for categories)
-artists[] - (str) name of artist
-importance[] - (int) index of artist type (Main, Guest, Composer, etc., see classes/config.template.php for artist types)
-title - (str) Album title
-year - (int) Album "Initial Year"
-record_label - (str) Album record label
-releasetype - (int) index of release type (Album, Soundtrack, EP, etc., see classes/config.template.php for release types)
-unknown - (bool) Unknown Release
-remaster - (bool) Is a remaster or not
-remaster_year - (int) Edition year
-remaster_title - (str) Edition title
-remaster_record_label - (str) Edition record label
-remaster_catalogue_number - (str) Edition catalog number
-scene - (bool) is this a scene release?
-media - (str) CD, WEB, DVD, etc.
-format - (str) MP3, FLAC, etc
-bitrate - (str) 192, Lossless, Other, etc
-other_bitrate - (str) bitrate if bitrate is Other
-vbr - (bool) other_bitrate is VBR
-logfiles[] - (files) ripping log files
-extra_file_# - (file) extra .torrent file contents, # is 1 to 5
-extra_format[] - (str) extra torrent format
-extra_bitrate[] - (str) extra torrent bitrate
-extra_release_desc[] - (str) extra torrent release description
-vanity_house - (bool) is this a Vanity House release?
-tags - (str) comma separated list of tags for album
-image - (str) link to album art
-album_desc - (str) Album description
-release_desc - (str) Release (torrent) description
-desc - (str) Description for non-music torrents
-groupid - (int) torrent groupID (ie album) this belongs to
-requestid - (int) requestID being filled
+__NOTE__: If using `groupid`, may leave group details (e.g. `title`, `year`, etc.) out.
+
+`file_input` - (file) .torrent file contents
+
+`groupid` - (int) torrent groupID (ie album) this belongs to
+
+`type` - (int) Category to use (0 - Music, 1 - Applications, etc., see classes/config.template.php for categories)
+
+`artists[]` - (str) name of artist, provide multiple time per artist
+
+`importance[]` - (int) index of artist type (Main, Guest, Composer, etc., see classes/config.template.php for artist types), provide multiple times per entry in `artist`
+
+`title` - (str) Album title
+
+`year` - (int) Album "Initial Year"
+
+`record_label` - (str) Album record label
+
+`releasetype` - (int) index of release type (Album, Soundtrack, EP, etc., see classes/config.template.php for release types)
+
+`unknown` - (bool) Unknown Release
+
+`remaster` - (bool) Is a remaster or not
+
+`remaster_year` - (int) Edition year
+
+`remaster_title` - (str) Edition title
+
+`remaster_record_label` - (str) Edition record label
+
+`remaster_catalogue_number` - (str) Edition catalog number
+
+`scene` - (bool) is this a scene release?
+
+`media` - (str) CD, WEB, DVD, etc.
+
+`format` - (str) MP3, FLAC, etc
+
+`bitrate` - (str) 192, Lossless, Other, etc
+
+`other_bitrate` - (str) bitrate if bitrate is Other
+
+`vbr - (bool)` other_bitrate is VBR
+
+`logfiles[]` - (files) ripping log files
+
+`extra_file_#` - (file) extra .torrent file contents, # is 1 to 5
+
+`extra_format[]` - (str) extra torrent format
+
+`extra_bitrate[]` - (str) extra torrent bitrate
+
+`extra_release_desc[]` - (str) extra torrent release description
+
+`vanity_house` - (bool) is this a Vanity House release?
+
+`tags` - (str) comma separated list of tags for album
+
+`image` - (str) link to album art
+
+`album_desc` - (str) Album description
+
+`release_desc` - (str) Release (torrent) description
+
+`desc` - (str) Description for non-music torrents
+
+`requestid` - (int) requestID being filled
 
 **Response format:**
 
