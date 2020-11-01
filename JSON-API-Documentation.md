@@ -1354,7 +1354,7 @@ Either a raw BEncoded torrent file with `application/x-bittorrent` content-type 
 
 ## Add Tag
 
-Can be a __GET__ or __POST__ command
+Must use either API token or `$_POST['authkey']`
 
 **URL:**
 `ajax.php?action=add_tag&groupid=<Group Id>&tagname=<Tags>`
