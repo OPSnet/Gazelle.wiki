@@ -1045,7 +1045,8 @@ If no arguments are specified then the most recent requests are shown.
         "status": "success",
         "response": {
             "group": {
-                "wikiBody": "",
+                "wikiBody": "<strong>Best album!</strong>",
+                "wikiBBcode": "[b]Best album![/b]
                 "wikiImage": "http://whatimg.com/i/ralpc.jpg",
                 "id": 72189681,
                 "name": "Fear Not",
