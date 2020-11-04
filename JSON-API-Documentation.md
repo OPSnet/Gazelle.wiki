@@ -31,6 +31,7 @@ __NOTE__: For the API token, please be aware we heavily discourage people from u
 * [Artist](#artist)
 * [Torrent](#torrent)
 * [Torrent Group](#torrent-group)
+* [Logchecker](#logchecker)
 * [Upload](#upload)
 * [Download](#download)
 * [Add Tag](#add-tag)
@@ -1233,6 +1234,37 @@ If no arguments are specified then the most recent requests are shown.
             ]
         }
     }
+
+## Logchecker
+
+**URL:**
+`ajax.php?action=logchecker`
+
+**Arguments:**
+
+`log` - uploaded log file through `multipart/form-data`
+
+`pastelog` - log submitted via regular `$_POST`
+
+**Response Format**
+
+    {
+        "status": "success",
+        "response": {
+            "ripper": "EAC",
+            "ripperVersion": "1.0 beta 3",
+            "language": "en",
+            "score": 59,
+            "checksum": "checksum_invalid",
+            "issues": [
+                "Could not verify gap handling (-10 points)",
+                "Could not verify id3 tag setting (-1 point)",
+                "Range rip detected (-30 points)"   
+            ]
+        }
+    }
+
+__NOTE__: `checksum` field can have the following values: `checksum_ok`, `checksum_invalid`, `checksum_missing`
 
 ## Upload
 
